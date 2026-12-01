@@ -1,0 +1,78 @@
+<canvas id="deep-space" aria-hidden="true"></canvas>
+<canvas id="space-objects" aria-hidden="true"></canvas>
+
+<script>
+  /* Deep Space v2 has one look: the space theme always uses the site's dark
+     text colours, so the page text matches the dark glass panels. */
+  document.documentElement.setAttribute('data-theme', 'dark');
+</script>
+
+<style>
+  html { background: #000 !important; }
+  body { background: transparent !important; }
+  .page, .page__content, .archive,
+  .greedy-nav,
+  .sidebar, .sidebar__right, .author__avatar,
+  .masthead, .page__footer,
+  .page-inner-wrap, article.page {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* "Deep Space v2": starfield (assets/js/deepspace.js) plus Sun, Earth,
+     Moon, satellites and a spaceship (assets/js/deepspace-objects.js). */
+  #deep-space, #space-objects {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    display: block;
+  }
+  #deep-space { background: #000; }
+
+  /* header and footer sit directly on the sky */
+  .masthead { border-bottom-color: rgba(140, 180, 255, .10) !important; }
+  .greedy-nav a, .site-title, .greedy-nav button, .masthead__menu a,
+  .greedy-nav .visible-links a { color: #e6ecef !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+  .greedy-nav .visible-links a:hover { color: #ffffff !important; }
+  .greedy-nav .visible-links a:before { background: #7fc4d8 !important; }
+  .greedy-nav button .navicon,
+  .greedy-nav button .navicon:before,
+  .greedy-nav button .navicon:after { background: #e6ecef !important; }
+  .greedy-nav .hidden-links { background: rgba(10, 14, 24, .96) !important; border-color: rgba(140, 180, 255, .18) !important; }
+  .page__footer, .page__footer a, .page__footer-copyright,
+  .page__footer .page__footer-follow a { color: #c4ccd1 !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+
+  /* content panel: dark translucent "spacecraft glass" so the sky shows
+     faintly through, with a thin cool edge */
+  :root { --enh-card: rgba(9, 13, 24, 0.82); --enh-page-bg: #000; }
+  #main {
+    background: rgba(9, 13, 24, 0.82) !important;
+    border: 1px solid rgba(140, 180, 255, 0.14);
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 10px 40px rgba(0, 0, 0, .55), 0 0 60px rgba(70, 130, 255, .07);
+    padding: 2em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* inner text boxes in the same family as the panel */
+  .enh-edu, .enh-proj, .enh-mooc-item, .enh-award, .enh-callout, .enh-thesis {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border-color: rgba(140, 180, 255, 0.16) !important;
+  }
+  .page__content th { background: rgba(140, 180, 255, 0.08) !important; }
+  .page__content tr:nth-child(2n) { background: rgba(255, 255, 255, 0.025) !important; }
+  .page__content code { background: rgba(140, 180, 255, 0.10) !important; }
+
+  /* sidebar icons that the theme colours near-black */
+  .author__urls .fa-map-marker, .author__urls .fa-github { color: #d6dde2 !important; }
+  .author__avatar img { border-color: rgba(140, 180, 255, .35) !important; }
+
+  /* one look only, so the light/dark toggle is not shown */
+  #theme-toggle { display: none !important; }
+</style>
+
+<script src="{{ base_path }}/assets/js/deepspace.js" defer></script>
+<script src="{{ base_path }}/assets/js/deepspace-objects.js" defer></script>

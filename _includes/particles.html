@@ -1,13 +1,17 @@
-<div id="particles-js"></div>
-<canvas id="shoot-canvas" aria-hidden="true"></canvas>
-<canvas id="incident-canvas" aria-hidden="true"></canvas>
-<div id="incident-oracle" aria-hidden="true"></div>
+<canvas id="deep-space" aria-hidden="true"></canvas>
+<canvas id="space-objects" aria-hidden="true"></canvas>
 
-<button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark / light mode">🌙</button>
+<script>
+  /* Deep Space v2 has one look: the space theme always uses the site's dark
+     text colours, so the page text matches the dark glass panels. */
+  document.documentElement.setAttribute('data-theme', 'dark');
+</script>
 
 <style>
-  html, body { background: transparent !important; }
-  .page, .page__content, #main, .archive,
+  html { background: #000 !important; }
+  body { background: transparent !important; }
+  .page, .page__content, .archive,
+  .greedy-nav,
   .sidebar, .sidebar__right, .author__avatar,
   .masthead, .page__footer,
   .page-inner-wrap, article.page {
@@ -15,18 +19,9 @@
     background-color: transparent !important;
   }
 
-  /* full-screen animated background layer; color adapts to theme */
-  #particles-js {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: -1;
-    background: var(--enh-page-bg, #ffffff);
-    transition: background .3s ease;
-  }
-
-  /* "Light Shoots" overlay: transparent layer above the particles (see assets/js/lightshoots.js) */
-  #shoot-canvas {
+  /* "Deep Space v2": starfield (assets/js/deepspace.js) plus Sun, Earth,
+     Moon, satellites and a spaceship (assets/js/deepspace-objects.js). */
+  #deep-space, #space-objects {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
@@ -34,117 +29,50 @@
     pointer-events: none;
     display: block;
   }
+  #deep-space { background: #000; }
 
-  /* "Incidents" layer: click the empty background (see assets/js/incidents.js) */
-  #incident-canvas {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: -1;
-    pointer-events: none;
-    display: block;
-  }
-  html { cursor: crosshair; }
-  #main, .masthead, .page__footer { cursor: auto; }
-  @media (prefers-reduced-motion: reduce) { html { cursor: auto; } }
+  /* header and footer sit directly on the sky */
+  .masthead { border-bottom-color: rgba(140, 180, 255, .10) !important; }
+  .greedy-nav a, .site-title, .greedy-nav button, .masthead__menu a,
+  .greedy-nav .visible-links a { color: #e6ecef !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+  .greedy-nav .visible-links a:hover { color: #ffffff !important; }
+  .greedy-nav .visible-links a:before { background: #7fc4d8 !important; }
+  .greedy-nav button .navicon,
+  .greedy-nav button .navicon:before,
+  .greedy-nav button .navicon:after { background: #e6ecef !important; }
+  .greedy-nav .hidden-links { background: rgba(10, 14, 24, .96) !important; border-color: rgba(140, 180, 255, .18) !important; }
+  .page__footer, .page__footer a, .page__footer-copyright,
+  .page__footer .page__footer-follow a { color: #c4ccd1 !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
 
-  /* the Oracle: a cryptic line that generates token by token */
-  #incident-oracle {
-    position: fixed;
-    z-index: 999;
-    pointer-events: none;
-    font: 500 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    letter-spacing: .02em;
-    white-space: nowrap;
-    max-width: calc(100vw - 24px);
-    overflow: hidden;
-    padding: 4px 10px;
-    border-radius: 8px;
-    color: #1f4e5f;
-    background: rgba(255, 255, 255, .72);
-    text-shadow: 0 0 10px rgba(43, 167, 204, .55);
-    box-shadow: 0 0 18px rgba(43, 167, 204, .25);
-    opacity: 0;
-    transition: opacity .25s ease;
-  }
-  #incident-oracle:empty { display: none; }
-  #incident-oracle.show { opacity: 1; }
-  #incident-oracle.fade { opacity: 0; filter: blur(4px); transform: translateY(-10px); transition: opacity .9s ease, filter .9s ease, transform .9s ease; }
-  #incident-oracle .caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: currentColor; animation: oracle-blink .8s steps(1) infinite; }
-  @keyframes oracle-blink { 50% { opacity: 0; } }
-  :root[data-theme="dark"] #incident-oracle { color: #c9f1fb; background: rgba(15, 21, 25, .72); text-shadow: 0 0 12px rgba(127, 196, 216, .7); box-shadow: 0 0 18px rgba(127, 196, 216, .25); }
-
-  /* content card over particles */
+  /* content panel: dark translucent "spacecraft glass" so the sky shows
+     faintly through, with a thin cool edge */
+  :root { --enh-card: rgba(9, 13, 24, 0.82); --enh-page-bg: #000; }
   #main {
-    background: var(--enh-card, rgba(255, 255, 255, 0.92)) !important;
-    border-radius: 6px;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    background: rgba(9, 13, 24, 0.82) !important;
+    border: 1px solid rgba(140, 180, 255, 0.14);
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 10px 40px rgba(0, 0, 0, .55), 0 0 60px rgba(70, 130, 255, .07);
     padding: 2em;
     position: relative;
     z-index: 1;
-    transition: background .3s ease;
   }
 
-  /* dark / light toggle button */
-  #theme-toggle {
-    position: fixed;
-    right: 18px; bottom: 18px;
-    z-index: 1000;
-    width: 44px; height: 44px;
-    border: none; border-radius: 50%;
-    cursor: pointer;
-    background: #1f4e5f; color: #fff;
-    font-size: 1.2rem; line-height: 1;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
+  /* inner text boxes in the same family as the panel */
+  .enh-edu, .enh-proj, .enh-mooc-item, .enh-award, .enh-callout, .enh-thesis {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border-color: rgba(140, 180, 255, 0.16) !important;
   }
-  #theme-toggle:hover { filter: brightness(1.12); }
+  .page__content th { background: rgba(140, 180, 255, 0.08) !important; }
+  .page__content tr:nth-child(2n) { background: rgba(255, 255, 255, 0.025) !important; }
+  .page__content code { background: rgba(140, 180, 255, 0.10) !important; }
+
+  /* sidebar icons that the theme colours near-black */
+  .author__urls .fa-map-marker, .author__urls .fa-github { color: #d6dde2 !important; }
+  .author__avatar img { border-color: rgba(140, 180, 255, .35) !important; }
+
+  /* one look only, so the light/dark toggle is not shown */
+  #theme-toggle { display: none !important; }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-<script>
-(function () {
-  var CONFIG_URL = '{{ base_path }}/assets/js/particles-config.json';
-
-  function currentTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
-  function destroyParticles() {
-    if (window.pJSDom && pJSDom.length) {
-      try { pJSDom[0].pJS.fn.vendors.destroypJS(); } catch (e) {}
-      window.pJSDom = [];
-    }
-  }
-  /* Load particles from the JSON config; in dark mode, brighten the dots so they
-     stay visible against the dark background (JSON is the source for light mode). */
-  window.loadParticles = function () {
-    fetch(CONFIG_URL).then(function (r) { return r.json(); }).then(function (cfg) {
-      if (currentTheme() === 'dark') {
-        cfg.particles.color.value = '#7fc4d8';
-        cfg.particles.line_linked.color = '#7fc4d8';
-      }
-      destroyParticles();
-      particlesJS('particles-js', cfg);
-    });
-  };
-  function updateToggleIcon() {
-    var b = document.getElementById('theme-toggle');
-    if (b) b.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
-  }
-  window.toggleTheme = function () {
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    updateToggleIcon();
-    window.loadParticles();
-  };
-  document.addEventListener('DOMContentLoaded', function () {
-    var b = document.getElementById('theme-toggle');
-    if (b) b.addEventListener('click', window.toggleTheme);
-    updateToggleIcon();
-  });
-
-  window.loadParticles();
-})();
-</script>
-<script src="{{ base_path }}/assets/js/lightshoots.js" defer></script>
-<script src="{{ base_path }}/assets/js/incidents.js" defer></script>
+<script src="{{ base_path }}/assets/js/deepspace.js" defer></script>
+<script src="{{ base_path }}/assets/js/deepspace-objects.js" defer></script>

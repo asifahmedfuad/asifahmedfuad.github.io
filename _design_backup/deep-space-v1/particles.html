@@ -1,0 +1,91 @@
+<canvas id="deep-space" aria-hidden="true"></canvas>
+
+<button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark / light mode">🌙</button>
+
+<style>
+  html { background: #000 !important; }
+  body { background: transparent !important; }
+  .page, .page__content, #main, .archive,
+  .greedy-nav,
+  .sidebar, .sidebar__right, .author__avatar,
+  .masthead, .page__footer,
+  .page-inner-wrap, article.page {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* "Deep Space": full-screen black starfield drifting slowly forward
+     (see assets/js/deepspace.js). Same in light and dark mode. */
+  #deep-space {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    display: block;
+    background: #000;
+  }
+
+  /* the header and footer sit directly on the black sky in both modes,
+     so their text is always light */
+  .masthead { border-bottom-color: rgba(255, 255, 255, .08) !important; }
+  .greedy-nav a, .site-title, .greedy-nav button, .masthead__menu a,
+  .greedy-nav .visible-links a { color: #e6ecef !important; }
+  .greedy-nav .visible-links a:hover { color: #ffffff !important; }
+  .greedy-nav button .navicon,
+  .greedy-nav button .navicon:before,
+  .greedy-nav button .navicon:after { background: #e6ecef !important; }
+  .greedy-nav .hidden-links { background: #11181c !important; }
+  .page__footer, .page__footer a, .page__footer-copyright,
+  .page__footer .page__footer-follow a { color: #c4ccd1 !important; }
+
+  /* content card over the stars */
+  #main {
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-radius: 6px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    padding: 2em;
+    position: relative;
+    z-index: 1;
+    transition: background .3s ease;
+  }
+
+  /* dark / light toggle button */
+  #theme-toggle {
+    position: fixed;
+    right: 18px; bottom: 18px;
+    z-index: 1000;
+    width: 44px; height: 44px;
+    border: none; border-radius: 50%;
+    cursor: pointer;
+    background: #1f4e5f; color: #fff;
+    font-size: 1.2rem; line-height: 1;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
+  }
+  :root[data-theme="dark"] #main { background: var(--enh-card, rgba(22, 28, 32, 0.94)) !important; }
+  #theme-toggle:hover { filter: brightness(1.12); }
+</style>
+
+<script>
+(function () {
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function updateToggleIcon() {
+    var b = document.getElementById('theme-toggle');
+    if (b) b.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
+  }
+  window.toggleTheme = function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    updateToggleIcon();
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('theme-toggle');
+    if (b) b.addEventListener('click', window.toggleTheme);
+    updateToggleIcon();
+  });
+})();
+</script>
+<script src="{{ base_path }}/assets/js/deepspace.js" defer></script>
