@@ -109,10 +109,6 @@ author_profile: true
 
 <br />
 
-## Under Review
-
-  Three first-authored papers on **World Models**, co-authored with Professor Lizhong Chen, are currently under review at **ICLR 2027** *(titles omitted during double-blind review)*.
-
 # Publications
 
 # ---------------------------------------------------------------------------------------------------------
