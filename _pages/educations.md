@@ -54,7 +54,7 @@ author_profile: true
   <div class="enh-award">
     <div class="enh-medal">🏅</div>
     <h4>Summa Cum Laude (Highest Academic Honor)</h4>
-    <p>CGPA 4.00 in MSc in Electrical &amp; Electronic Engineering, AIUB; the only 4.00 in the convocation year</p>
+    <p>CGPA 4.00 in MSc in Electrical &amp; Electronic Engineering, AIUB</p>
   </div>
   <div class="enh-award">
     <div class="enh-medal">🥇</div>
